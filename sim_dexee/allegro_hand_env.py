@@ -8,13 +8,8 @@ from  utils.Multi_finger_hand_env import MojocoMultiFingersEnv
 from utils.quat_operations import quat_between, grasp_frame_to_quat
 
 
-class AllegroHandEnv(MojocoMultiFingersEnv):
-    def __init__(self,root,max_obj_per_scene=2,objects_path=None):
-        self.hand_xml_file = "wonik_allegro/right_hand.xml"
-        super().__init__(root=root,max_obj_per_scene=max_obj_per_scene,key='allegro_hand',objects_path=objects_path)
-        self.root = root
-        self.default_finger_joints = [  0, 0, 0, 0, 0, 0, 0, 0, 0,0,0,0,0,0,0,0]
-        self.default_ctrl = [0., 0. ,0. ,0. ,0. ,0. ,0. ,0. ,0., 0. ,0. ,0. ,0., 0., 0. ,0.]
+class PositionControlledHandEnv(MojocoMultiFingersEnv):
+    """Open at the TCP, close via position actuators, then lift and optionally shake."""
 
     def check_collision(self,hand_pos,hand_quat,hand_fingers=None,view=False):
         self.restore_simulation_state()
@@ -222,6 +217,15 @@ class AllegroHandEnv(MojocoMultiFingersEnv):
             self.static_view(1000)
 
         return grasp_success,ini_contact_with_obj, ini_contact_with_floor,n_grasp_contact,self_collide,None
+
+
+class AllegroHandEnv(PositionControlledHandEnv):
+    def __init__(self,root,max_obj_per_scene=2,objects_path=None):
+        self.hand_xml_file = "wonik_allegro/right_hand.xml"
+        super().__init__(root=root,max_obj_per_scene=max_obj_per_scene,key='allegro_hand',objects_path=objects_path)
+        self.root = root
+        self.default_finger_joints = [  0, 0, 0, 0, 0, 0, 0, 0, 0,0,0,0,0,0,0,0]
+        self.default_ctrl = [0., 0. ,0. ,0. ,0. ,0. ,0. ,0. ,0., 0. ,0. ,0. ,0., 0., 0. ,0.]
 
 if __name__ == "__main__":
     root_dir = os.getcwd()  # current working directory

@@ -1,0 +1,119 @@
+<mujoco model="CasiaHand M6 right">
+  <compiler angle="radian" meshdir="../assets" autolimits="true" />
+  <option integrator="implicitfast" cone="elliptic" impratio="10" />
+  <asset>
+    <mesh name="palm_link" file="../CasiahandM6/palm_link.STL" />
+    <mesh name="th_metacarpal_link" file="../CasiahandM6/th_metacarpal_link.STL" />
+    <mesh name="th_proximal_link" file="../CasiahandM6/th_proximal_link.STL" />
+    <mesh name="th_distal_link" file="../CasiahandM6/th_distal_link.STL" />
+    <mesh name="ff_proximal_link" file="../CasiahandM6/ff_proximal_link.STL" />
+    <mesh name="ff_distal_link" file="../CasiahandM6/ff_distal_link.STL" />
+    <mesh name="mf_proximal_link" file="../CasiahandM6/mf_proximal_link.STL" />
+    <mesh name="mf_distal_link" file="../CasiahandM6/mf_distal_link.STL" />
+    <mesh name="rf_proximal_link" file="../CasiahandM6/rf_proximal_link.STL" />
+    <mesh name="rf_distal_link" file="../CasiahandM6/rf_distal_link.STL" />
+    <mesh name="lf_proximal_link" file="../CasiahandM6/lf_proximal_link.STL" />
+    <mesh name="lf_distal_link" file="../CasiahandM6/lf_distal_link.STL" />
+  </asset>
+  <worldbody>
+    <body name="tcp">
+      <freejoint />
+      <body name="palm_link" pos="-0.008 -0.045 -0.07" quat="0.707106781187 -0.707106781187 0 0">
+        <body name="th_metacarpal_link" pos="0.0205000000004429 -0.0260000000012528 -0.011807999999943" quat="0.707106781187 0.707106781187 0 0">
+          <joint name="th_cmc_joint" axis="0 -1 0" range="0 1.74" damping=".04" armature=".0001" />
+          <body name="th_proximal_link" pos="0.021716 -0.0081537 0" quat="1 0 0 0">
+            <joint name="th_mcp_joint" axis="-0 -0 1" range="0 1.05" damping=".04" armature=".0001" />
+            <body name="th_distal_link" pos="0.03672 0.025744 0.00071118" quat="1 0 0 0">
+              <joint name="th_ip_joint" axis="0 0 1" range="0 0.87" damping=".04" armature=".0001" />
+              <inertial pos="0.0199429178835572 0.00829036773196731 -0.000711494425145492" mass="0.00721225338423808" fullinertia="4.9895426500704E-07 8.05980003068638E-07 8.7798074771066E-07 -3.22712317165338E-07 8.16792641473188E-12 6.89156344958416E-12" />
+              <geom name="th_distal_link" type="mesh" mesh="th_distal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+            </body>
+            <inertial pos="0.0203891011413559 0.0129373383623843 -4.31723619645843E-06" mass="0.012983979946982" fullinertia="1.22605838545227E-06 1.27160811911914E-06 2.23464165891729E-06 -1.40786457016486E-07 1.63360950374585E-10 1.10534676456917E-10" />
+            <geom name="th_proximal_link" type="mesh" mesh="th_proximal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+          </body>
+          <inertial pos="0.0094360177134384 -0.00536193612462726 2.15928973917694E-05" mass="0.00190951003055199" fullinertia="4.45292502361212E-08 7.78732713715982E-08 8.31492967820054E-08 2.11766184418816E-08 -6.04253557893532E-11 9.01446133107577E-11" />
+          <geom name="th_metacarpal_link" type="mesh" mesh="th_metacarpal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+        </body>
+        <body name="ff_proximal_link" pos="0.028042 -0.016719 0.045669" quat="0.706997784361 0.707000381313 0.0123408389628 -0.0123408842933">
+          <joint name="ff_mcp_joint" axis="1 0 0" range="0 1.57" damping=".04" armature=".0001" />
+          <body name="ff_distal_link" pos="0.00253881788123803 0.0293944245470189 -0.00600857304004597" quat="1 0 0 0">
+            <joint name="ff_dip_joint" axis="1 -0 -0" range="0 1.57" damping=".04" armature=".0001" />
+            <inertial pos="-0.00325286046629733 0.0205123661922011 0.0040453686085744" mass="0.0039163981172415" fullinertia="3.11458704843165E-07 8.31171608736713E-08 3.2083308601344E-07 -1.06081318510507E-10 1.96212328822674E-11 -4.20464427969173E-08" />
+            <geom name="ff_distal_link" type="mesh" mesh="ff_distal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+          </body>
+          <inertial pos="-0.000767093413406604 0.0175764100208546 -0.00374680046380755" mass="0.00504927603779569" fullinertia="4.71589862099214E-07 1.9678658786561E-07 4.38010151334683E-07 3.52547649843131E-10 -6.77180422196751E-11 1.02967113175445E-07" />
+          <geom name="ff_proximal_link" type="mesh" mesh="ff_proximal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+        </body>
+        <body name="mf_proximal_link" pos="0.010211 -0.016718 0.046202" quat="-2.59734346696e-06 -2.59735300756e-06 -0.707108079855 -0.707105482506">
+          <joint name="mf_mcp_joint" axis="-1 0 0" range="0 1.57" damping=".04" armature=".0001" />
+          <body name="mf_distal_link" pos="-0.00263881788123807 0.0344803656116683 0.0060084561024397" quat="2.60998427198e-30 1.61554457443e-15 -1 -1.61554457443e-15">
+            <joint name="mf_dip_joint" axis="1 -0 -0" range="0 1.57" damping=".04" armature=".0001" />
+            <inertial pos="-0.00325286133331004 0.0205123683526849 0.00404537032865389" mass="0.00391639930938929" fullinertia="3.11458716887368E-07 8.3117178576207E-08 3.20833112685527E-07 -1.06055599364719E-10 1.96243926895131E-11 -4.20464465329753E-08" />
+            <geom name="mf_distal_link" type="mesh" mesh="mf_distal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+          </body>
+          <inertial pos="0.000665950604060007 0.0200293127870219 0.00358644151757776" mass="0.00625991679068736" fullinertia="7.16182453193528E-07 2.52524136018465E-07 6.70012313991942E-07 -4.31095978492334E-10 -7.2573464684039E-11 -1.30153063313813E-07" />
+          <geom name="mf_proximal_link" type="mesh" mesh="mf_proximal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+        </body>
+        <body name="rf_proximal_link" pos="-0.0081278 -0.016719 0.045718" quat="0.706997784361 0.707000381313 -0.0123408389628 0.0123408842933">
+          <joint name="rf_mcp_joint" axis="1 0 0" range="0 1.57" damping=".04" armature=".0001" />
+          <body name="rf_distal_link" pos="0.00253881788123809 0.029394424547019 -0.00600857304004596" quat="1 0 0 0">
+            <joint name="rf_dip_joint" axis="1 -0 -0" range="0 1.57" damping=".04" armature=".0001" />
+            <inertial pos="-0.00325286155080459 0.0205123653640675 0.00404536842501733" mass="0.00391639817062071" fullinertia="3.11458708206061E-07 8.31171659113423E-08 3.20833101084168E-07 -1.06041152550148E-10 1.96245177732635E-11 -4.20464464740458E-08" />
+            <geom name="rf_distal_link" type="mesh" mesh="rf_distal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+          </body>
+          <inertial pos="-0.000767091547474314 0.0175764100248218 -0.00374680013667948" mass="0.00504927572744015" fullinertia="4.7158983248018E-07 1.96786600937099E-07 4.38010175156077E-07 3.5256245406658E-10 -6.76710198416428E-11 1.02967118498293E-07" />
+          <geom name="rf_proximal_link" type="mesh" mesh="rf_proximal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+        </body>
+        <body name="lf_proximal_link" pos="-0.0258524885296866 -0.0167185730401273 0.0437254345446616" quat="0.706676030841 0.706676030841 -0.0246776707783 0.0246776707783">
+          <joint name="lf_mcp_joint" axis="1 0 0" range="0 1.57" damping=".04" armature=".0001" />
+          <body name="lf_distal_link" pos="0.00253881788123805 0.0293944245470192 -0.00600857304004595" quat="1 0 0 0">
+            <joint name="lf_dip_joint" axis="1 -0 -0" range="0 1.57" damping=".04" armature=".0001" />
+            <inertial pos="-0.00325351725090601 0.0179461996902905 0.00445147349574269" mass="0.00321181884413645" fullinertia="1.90207397405533E-07 6.91177356107366E-08 1.97178772216574E-07 -7.72596012357308E-11 1.35968706457397E-11 -2.82349765886112E-08" />
+            <geom name="lf_distal_link" type="mesh" mesh="lf_distal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+          </body>
+          <inertial pos="-0.000767090614696181 0.017576410019762 -0.00374679998531306" mass="0.00504927555898524" fullinertia="4.71589817591522E-07 1.96786605838193E-07 4.38010185238646E-07 3.52569814809895E-10 -6.76476170230635E-11 1.02967120500789E-07" />
+          <geom name="lf_proximal_link" type="mesh" mesh="lf_proximal_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+        </body>
+        <inertial pos="0.000605077375998809 -0.0142818878304324 0.00527942893354059" mass="0.0731008145867772" fullinertia="3.1621994613672E-05 5.22871059310139E-05 2.61922128450768E-05 -4.50344397442315E-07 -1.41694012845131E-06 -1.83598332240749E-07" />
+        <geom name="palm_link" type="mesh" mesh="palm_link" friction="1 .005 .0001" solmix="100" solref="0.004 1" solimp="0.90 0.99 0.001" />
+      </body>
+    </body>
+    <body name="mocap" mocap="true" />
+  </worldbody>
+  <equality>
+    <weld body1="mocap" body2="tcp" solref=".01 1" />
+    <joint joint1="th_ip_joint" joint2="th_mcp_joint" polycoef="0 0.75 0 0 0" solref=".005 1" />
+    <joint joint1="ff_dip_joint" joint2="ff_mcp_joint" polycoef="0 0.8 0 0 0" solref=".005 1" />
+    <joint joint1="mf_dip_joint" joint2="mf_mcp_joint" polycoef="0 0.8 0 0 0" solref=".005 1" />
+    <joint joint1="rf_dip_joint" joint2="rf_mcp_joint" polycoef="0 0.8 0 0 0" solref=".005 1" />
+    <joint joint1="lf_dip_joint" joint2="lf_mcp_joint" polycoef="0 0.8 0 0 0" solref=".005 1" />
+  </equality>
+  <actuator>
+    <position name="th_cmc_joint_ctrl" joint="th_cmc_joint" kp="3" timeconst="0.075" ctrlrange="0 1.74" forcerange="-.6 .6" />
+    <position name="th_mcp_joint_ctrl" joint="th_mcp_joint" kp="3" timeconst="0.075" ctrlrange="0 1.05" forcerange="-.6 .6" />
+    <position name="ff_mcp_joint_ctrl" joint="ff_mcp_joint" kp="3" timeconst="0.075" ctrlrange="0 1.57" forcerange="-.6 .6" />
+    <position name="mf_mcp_joint_ctrl" joint="mf_mcp_joint" kp="3" timeconst="0.075" ctrlrange="0 1.57" forcerange="-.6 .6" />
+    <position name="rf_mcp_joint_ctrl" joint="rf_mcp_joint" kp="3" timeconst="0.075" ctrlrange="0 1.57" forcerange="-.6 .6" />
+    <position name="lf_mcp_joint_ctrl" joint="lf_mcp_joint" kp="3" timeconst="0.075" ctrlrange="0 1.57" forcerange="-.6 .6" />
+  </actuator>
+  <contact>
+    <pair geom1="th_proximal_link" geom2="palm_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="ff_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="ff_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="mf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="mf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="rf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="rf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="lf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_proximal_link" geom2="lf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="palm_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="ff_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="ff_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="mf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="mf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="rf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="rf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="lf_proximal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+    <pair geom1="th_distal_link" geom2="lf_distal_link" margin="0.0008" solref="0.004 0.6" solimp="0.99 0.999 0.0005" />
+  </contact>
+</mujoco>

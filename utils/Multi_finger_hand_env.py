@@ -254,12 +254,6 @@ class MojocoMultiFingersEnv():
     def reload(self):
         self.prepare_obj_mesh()
         self.initialize()
-
-        self.d.mocap_pos[0] = self.far_hand_pos
-        self.d.mocap_quat[0] = self.far_hand_quat
-
-        self.d.qpos = self.far_hand_pos + self.far_hand_quat + self.default_finger_joints + self.objects_poses
-
         self.save_simulation_state()
 
     def drop_new_obj(self,selected_index=None,obj_pose=None,obj_quat=None,stablize=True,drop_far_from_others=False,n=1,random_sampling=False,view=False):
@@ -331,25 +325,20 @@ class MojocoMultiFingersEnv():
             self.initialize()
 
             if view:
-                self.d.mocap_pos[0] = self.far_hand_pos
-                self.d.mocap_quat[0] = self.far_hand_quat
-                self.d.qpos = self.far_hand_pos + self.far_hand_quat + self.default_finger_joints + self.objects_poses
                 self.static_view(1000)
 
-            new_poses,unresolved=self.get_stable_object_pose(self.objects_poses,stablize=stablize) if stablize else self.d.qpos[7 + len(self.default_finger_joints):]
+            if not stablize:
+                break
+            new_poses, unresolved = self.get_stable_object_pose(self.objects_poses)
 
             if new_poses is not None and not unresolved:
                 self.objects_poses=new_poses.tolist()
                 break
             else:
                 self.remove_objects(len(self.objects))
-            # break
         if view:
-            self.d.mocap_pos[0] = self.far_hand_pos
-            self.d.mocap_quat[0] = self.far_hand_quat
-            self.d.qpos = self.far_hand_pos + self.far_hand_quat + self.default_finger_joints + self.objects_poses
+            self._set_scene_pose(self.objects_poses)
             self.static_view(1000)
-
 
         self.save_simulation_state()
 
@@ -542,6 +531,13 @@ class MojocoMultiFingersEnv():
                 root.insert(1, new_mesh)
         tree.write(self.objects_path+self.tmp_xml)
 
+    def _set_scene_pose(self, object_poses):
+        self.d.mocap_pos[0] = self.far_hand_pos
+        self.d.mocap_quat[0] = self.far_hand_quat
+        hand_end = 7 + len(self.default_finger_joints)
+        self.d.qpos[:hand_end] = self.far_hand_pos + self.far_hand_quat + self.default_finger_joints
+        self.d.qpos[hand_end:] = object_poses
+
     def initiate_mojoco(self):
         # Release old resources if the model was already loaded
         if self.m is not None:
@@ -552,6 +548,11 @@ class MojocoMultiFingersEnv():
         self.m = mujoco.MjModel.from_xml_path(self.objects_path+self.tmp_xml)
 
         self.d = mujoco.MjData(self.m)
+        # The initial hand-only build precedes the subclass's joint defaults.
+        # On subsequent builds, place the hand and objects before collision
+        # detection: the object XMLs all default to the same world origin.
+        if self.default_finger_joints is not None:
+            self._set_scene_pose(self.objects_poses)
         mujoco.mj_forward(self.m, self.d)
 
 
@@ -915,11 +916,7 @@ class MojocoMultiFingersEnv():
 
 
     def get_stable_object_pose(self,obj_pos_quat,threshold=1e-2,window_size=20,stablize=True):
-
-        self.d.mocap_pos[0] = self.far_hand_pos
-        self.d.mocap_quat[0] = self.far_hand_quat
-
-        self.d.qpos= self.far_hand_pos+ self.far_hand_quat+self.default_finger_joints+obj_pos_quat
+        self._set_scene_pose(obj_pos_quat)
 
         start=time.time()
         counter=0

@@ -1129,7 +1129,8 @@ class AbstractGraspAgentTraining:
 
         self.sim_env.max_obj_per_scene = 10
 
-        if (self.skipped_last  or len(self.DDM) < 100) and (not (self.train_policy_only  and not self.explore_mode )) :
+        # Collect fresh scenes while bootstrapping a new hand.
+        if len(self.DDM) >= 100 and self.skipped_last and (not self.train_policy_only or self.explore_mode):
 
             self.loaded_synthesised_data = self.DDM.load_random_sample()
             self.sim_env.objects = deque(self.loaded_synthesised_data.obj_ids)

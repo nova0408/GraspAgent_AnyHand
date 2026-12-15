@@ -72,6 +72,8 @@ To evaluate a pretrained policy, run the corresponding script in the `test_board
 
 Replace `<hand_script>` with the appropriate script for your target hand. This command enables visualization and runs 10 evaluation steps.
 ```bash
+export PYTHONPATH=$(pwd):$PYTHONPATH
+
 python test_board/<hand_script>.py --view true --steps 10
 ```
 Note: Run from a terminal to see the live metrics table.

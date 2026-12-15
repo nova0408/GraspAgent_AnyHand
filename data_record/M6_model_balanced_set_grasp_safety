@@ -1,0 +1,13 @@
+[main]
+tp_ma_ = 0.4501017724553091
+fp_ma_ = 0.15194506333472638
+fn_ma_ = 0.05048190081291481
+tn_ma_ = 0.3474712633970499
+loss_moving_average = 0.44446
+moving_accuracy = 0.7975740626550257
+convergence = -0.00226
+momentum = 0.38476
+counter = 1372.0
+label_balance_indicator = None
+prediction_balance_indicator = None
+

@@ -1,0 +1,8 @@
+[main]
+moving_rate_ = 0.9994059999999999
+counter_ = 1241.0
+momentum_ = 0.9994059999999999
+convergence_ = 0.0
+_var_x = 0.0
+var_x_ = 3.6000000000005393e-09
+
